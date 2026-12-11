@@ -1,0 +1,37 @@
+DGN -> ArcGIS Layer Exporter - Setup
+Created by Robert Ratliff
+
+INSTALL
+  1. Unzip this package anywhere (do not run it from inside the zip).
+  2. Double-click Install.cmd  (or Install_MicroStation2026.cmd for MicroStation 2026,
+     Install_OpenRoads2025.cmd for OpenRoads Designer 2025).
+     (To install under C:\ProgramData, right-click Install.cmd > Run as administrator
+      if you get an "access denied" message.)
+  3. Pick the product, then the Macros folder (WorkSet, WorkSpace or Organization) and click Install.
+     The scripts are copied to <Macros>\DGN-ArcGIS_Layer_Exporter\ and the run key-in is copied to the clipboard.
+
+RUN
+  In MicroStation or OpenRoads Designer, paste the key-in into the Key-in window:
+     python load "<Macros>\DGN-ArcGIS_Layer_Exporter\DGN-ArcGIS_Layer_Exporter.py"
+  or use Utilities > Python Manager > Load > DGN-ArcGIS_Layer_Exporter.py > Run.
+  The key-in is also saved in <Macros>\DGN-ArcGIS_Layer_Exporter\RUN_KEYIN.txt.
+
+SILENT INSTALL (for IT / several PCs)
+  Install.cmd -Target "C:\ProgramData\Bentley\MicroStation 2026\Configuration\WorkSpaces\<WS>\WorkSets\<WSet>\Standards\Macros" -Quiet
+  Install.cmd -Product "MicroStation 2026" -Quiet           (first MicroStation 2026 WorkSet Macros folder)
+  Install.cmd -Product "OpenRoads Designer 2025" -Quiet     (first ORD 2025 WorkSet Macros folder)
+
+UNINSTALL
+  Double-click Uninstall.cmd in the installed DGN-ArcGIS_Layer_Exporter folder.
+
+REQUIREMENTS
+  MicroStation 2024+ or OpenRoads Designer 2025+ with Python (PowerPlatformPython 3.12).
+  ArcGIS Pro 2.9 or later to open the .lyrx files (no arcpy needed).
+
+PYSIDE6 (GUI library)
+  Bentley Python does not always include PySide6 ("No module named 'PySide6'/'PyQt6'").
+  Install.cmd installs it OFFLINE from the bundled wheels\ folder into
+     %LOCALAPPDATA%\MstnToLyrx\pylib      (per user, no admin needed)
+  Run Install.cmd as the same Windows user who runs MicroStation / OpenRoads.
+  If it is still missing, the tool offers to download it on first run, or run manually:
+     "C:\ProgramData\Bentley\PowerPlatformPython\python\python.exe" -m pip install --target "%LOCALAPPDATA%\MstnToLyrx\pylib" PySide6-Essentials==6.10.2 pyproj==3.8.0
