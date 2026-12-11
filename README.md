@@ -44,6 +44,16 @@ If the product's Python API can't load, the tool shows the import error instead 
 4. Choose the output folder, organization, symbology and coordinate system, then click **Export to .lyrx** (Ctrl+E).
 5. In ArcGIS Pro, drag the `.lyrx` file onto a map. The shapefiles are in `<name>_data\`.
 
+## VBA edition (no Python needed)
+`vba\DGN-ArcGIS_Layer_Exporter.mvba` is a pure MicroStation VBA port of the same tool. It has the same VDOT-themed window and options and writes the same shapefiles and `.lyrx` files.
+1. Copy `DGN-ArcGIS_Layer_Exporter.mvba` into a `Standards\Macros` folder (or anywhere).
+2. Key-in: `vba load DGN-ArcGIS_Layer_Exporter.mvba`, then `vba run [DGN_ArcGIS_Layer_Exporter]modExporter.Main`.
+3. The sources (`.bas`, `.cls`, `.frm`) are in `vba\`. To rebuild them into a loaded project, run `Build-Mvba.ps1`.
+
+The VBA version has some limits:
+- Custom (resource) line styles export as a generic dash.
+- EPSG/WKT lookup covers the 14 built-in presets plus CS-MAP names that map to them. For any other system, use a `.prj` file.
+
 ## What gets converted
 | MicroStation | ArcGIS |
 |---|---|
