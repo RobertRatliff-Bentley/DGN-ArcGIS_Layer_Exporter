@@ -5,6 +5,10 @@ layer files (`.lyrx`) that reproduce the MicroStation level, color, weight and
 line-style symbology. Text becomes labeled points. The app has a modern PySide6
 window with dark and light themes, and its selection panel updates live.
 
+## Demo
+
+https://github.com/user-attachments/assets/cc3fbb6a-704f-4e1c-95ed-60f27ad2d9be
+
 ## Files
 | File | Purpose |
 |---|---|
