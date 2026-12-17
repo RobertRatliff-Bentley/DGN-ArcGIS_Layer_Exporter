@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DGN → ArcGIS Layer Exporter</title>
+<link rel="icon" type="image/png" href="images/vdot_logo.png">
 <meta name="description" content="Export selected MicroStation / OpenRoads elements to shapefiles and ArcGIS Pro .lyrx layer files with matching symbology.">
 <style>
   :root { --blue:#00539b; --blue-dark:#003a6e; --orange:#f47b20; --bg:#f4f6f9; --text:#1c2733; --muted:#5b6b7c; }
@@ -13,7 +14,9 @@
   header { background:linear-gradient(135deg,var(--blue),var(--blue-dark)); color:#fff; border-bottom:5px solid var(--orange); }
   .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
   nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
-  nav .brand { font-weight:700; font-size:1.1rem; color:#fff; text-decoration:none; }
+  nav .brand { font-weight:700; font-size:1.15rem; color:#fff; text-decoration:none; display:flex; align-items:center; gap:16px; }
+  nav .logo { background:#fff; border-radius:10px; padding:8px 14px; display:flex; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+  nav .logo img { height:44px; width:auto; display:block; }
   nav .links a { color:#dce8f5; margin-left:22px; text-decoration:none; font-weight:500; }
   nav .links a:hover { color:#fff; }
   .hero { text-align:center; padding:40px 0 56px; }
@@ -52,7 +55,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#">DGN → ArcGIS Layer Exporter</a>
+      <a class="brand" href="#"><span class="logo"><img src="images/vdot_logo.png" alt="VDOT"></span>DGN → ArcGIS Layer Exporter</a>
       <div class="links">
         <a href="#features">Features</a>
         <a href="#demo">Demo</a>
