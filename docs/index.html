@@ -45,7 +45,10 @@
   pre { background:#13263b; color:#e6f0fa; padding:16px; border-radius:8px; overflow-x:auto; }
   pre code { background:none; padding:0; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .two > div { min-width:0; }
+  code { overflow-wrap:anywhere; }
   @media (max-width:800px){ .two { grid-template-columns:1fr; } .hero h1 { font-size:2rem; } nav .links { display:none; } }
+  @media (max-width:520px){ nav .brand { flex-direction:column; align-items:flex-start; gap:10px; } nav .logo img { height:36px; } }
   video { width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(0,40,80,.2); background:#000; }
   footer { background:var(--blue-dark); color:#c9d8e8; text-align:center; padding:26px 0; font-size:.9rem; }
   footer a { color:#fff; }
